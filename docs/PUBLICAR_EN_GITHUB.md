@@ -66,7 +66,7 @@ RUT, nombres ni montos reales. Las incluidas usan una página de prueba.
 ## 2. Inicializar el repositorio
 
 ```powershell
-cd C:\Users\Graphics\Desktop\save-me
+cd C:\ruta\local\urovo-printer
 
 git init
 git branch -M main
