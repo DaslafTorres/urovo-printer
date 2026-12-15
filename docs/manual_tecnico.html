@@ -1,0 +1,980 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Manual técnico - BoletaPrint Urovo</title>
+<style>
+  :root{
+    --azul:#1565C0; --azul-oscuro:#0D47A1; --naranja:#FF6F00;
+    --texto:#1F2937; --suave:#4B5563; --fondo:#F3F5F8; --borde:#E2E8F0;
+  }
+  *{ box-sizing:border-box; }
+  @page{ size:A4; margin:17mm 15mm 18mm 15mm; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:"Segoe UI",Arial,sans-serif; color:var(--texto);
+    font-size:9.6pt; line-height:1.48;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  p{ margin:0 0 2.8mm; }
+  ul,ol{ margin:0 0 2.8mm; padding-left:5.5mm; }
+  li{ margin-bottom:1mm; }
+  h2{
+    font-size:18pt; color:var(--azul-oscuro); margin:0 0 4.5mm;
+    padding-bottom:2mm; border-bottom:2px solid var(--naranja);
+    break-after:avoid;
+  }
+  h2 .num{
+    display:inline-block; background:var(--naranja); color:#fff;
+    border-radius:2mm; padding:0 2.5mm; margin-right:3mm;
+    font-size:12.5pt; line-height:1.5;
+  }
+  h3{ font-size:11.8pt; color:var(--azul); margin:5.5mm 0 1.8mm; break-after:avoid; }
+  h4{ font-size:10.3pt; color:var(--azul-oscuro); margin:4mm 0 1.5mm; break-after:avoid; }
+  .section{ break-before:page; }
+  .cover{
+    height:250mm; border-radius:5mm; color:#fff; position:relative; overflow:hidden;
+    background:linear-gradient(135deg,#0B1220 0%,#0D47A1 62%,#1565C0 100%);
+    padding:26mm 18mm; break-after:page;
+  }
+  .cover .grid{
+    position:absolute; inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:12mm 12mm;
+  }
+  .cover .glow{
+    position:absolute; width:130mm; height:130mm; border-radius:50%;
+    right:-45mm; top:-50mm; background:radial-gradient(circle,rgba(255,111,0,.35),transparent 65%);
+  }
+  .cover .label{
+    font-size:9.5pt; letter-spacing:3.5mm; text-transform:uppercase;
+    opacity:.85; margin-bottom:8mm; position:relative;
+  }
+  .cover h1{ font-size:33pt; line-height:1.12; margin:0 0 5mm; position:relative; }
+  .cover .sub{ font-size:13.5pt; line-height:1.35; max-width:140mm; opacity:.95; margin-bottom:9mm; position:relative; }
+  .cover .bar{ width:28mm; height:2.5mm; background:var(--naranja); margin-bottom:9mm; position:relative; }
+  .cover .meta{ font-size:9.8pt; line-height:1.85; opacity:.95; position:relative; }
+  .cover .chips{ margin-top:11mm; display:flex; gap:2.5mm; flex-wrap:wrap; position:relative; }
+  .cover .chip{
+    border:1px solid rgba(255,255,255,.5); border-radius:10mm;
+    padding:1.3mm 3.5mm; font-size:8.5pt;
+  }
+  .cover .foot{
+    position:absolute; left:18mm; right:18mm; bottom:13mm;
+    font-size:8.2pt; opacity:.78; border-top:1px solid rgba(255,255,255,.3); padding-top:3mm;
+  }
+  .toc{
+    border:1px solid var(--borde); border-radius:3mm; padding:4.5mm 6mm;
+    background:#fff; margin-bottom:5mm;
+  }
+  .toc ol{ margin:0; padding-left:5mm; column-count:2; column-gap:10mm; }
+  .toc li{ margin-bottom:1.5mm; font-size:9.5pt; break-inside:avoid; }
+  table{ width:100%; border-collapse:collapse; margin:2mm 0 3.5mm; font-size:8.8pt; break-inside:avoid; }
+  th{ background:var(--azul); color:#fff; text-align:left; padding:1.8mm; }
+  td{ border-bottom:1px solid var(--borde); padding:1.8mm; vertical-align:top; }
+  tr:nth-child(even) td{ background:#F8FAFC; }
+  code{ font-family:Consolas,"Courier New",monospace; background:#EEF2F7; padding:.2mm 1.1mm; border-radius:1mm; font-size:8.4pt; }
+  pre{
+    font-family:Consolas,"Courier New",monospace; background:#0F172A; color:#E2E8F0;
+    padding:3mm 3.5mm; border-radius:2mm; font-size:7.6pt; line-height:1.42;
+    white-space:pre-wrap; margin:2mm 0 3.5mm; break-inside:avoid;
+  }
+  pre .c{ color:#94A3B8; }
+  pre .k{ color:#7DD3FC; }
+  pre .s{ color:#A7F3D0; }
+  .tip,.warn,.ok{
+    border-radius:0 2mm 2mm 0; padding:3mm 4mm; margin:2.5mm 0 3.5mm;
+    break-inside:avoid; font-size:8.9pt;
+  }
+  .tip{ background:#FFF8E1; border-left:4px solid var(--naranja); }
+  .warn{ background:#FDECEA; border-left:4px solid #B3261E; }
+  .ok{ background:#E8F5E9; border-left:4px solid #1B7F3A; }
+  .diagram{
+    border:1px dashed #94A3B8; border-radius:3mm; padding:4mm;
+    background:#F8FAFC; margin:2mm 0 3.5mm; break-inside:avoid;
+  }
+  .diagram .title{
+    font-size:8pt; text-transform:uppercase; letter-spacing:1.2mm;
+    color:var(--suave); margin-bottom:3mm; text-align:center;
+  }
+  .flow{ display:flex; align-items:center; justify-content:center; gap:1.8mm; flex-wrap:wrap; }
+  .flow .box{
+    background:#fff; border:1.5px solid var(--azul); color:var(--azul-oscuro);
+    border-radius:2mm; padding:1.8mm 2.8mm; font-size:7.8pt; font-weight:600;
+    text-align:center; line-height:1.25; min-width:20mm;
+  }
+  .flow .box.orange{ border-color:var(--naranja); color:#B45309; }
+  .flow .box.dark{ background:var(--azul); color:#fff; border-color:var(--azul); }
+  .flow .arrow{ color:var(--naranja); font-weight:800; font-size:11pt; }
+  .flow .arrow.down{ transform:rotate(90deg); }
+  .cols{ display:flex; gap:3mm; align-items:stretch; }
+  .col{
+    flex:1; border:1px solid var(--borde); border-radius:2.5mm;
+    background:#fff; padding:3mm; break-inside:avoid;
+  }
+  .col h4{ margin:0 0 2mm; font-size:9.5pt; }
+  .col ul{ margin:0; padding-left:4.5mm; font-size:8.5pt; }
+  .col.blue{ border-top:3px solid var(--azul); }
+  .col.orange{ border-top:3px solid var(--naranja); }
+  .kv{ display:grid; grid-template-columns:42mm 1fr; gap:1mm 3.5mm; font-size:8.9pt; margin:1.5mm 0 3.5mm; }
+  .kv .k{ color:var(--suave); }
+  .small{ font-size:8.2pt; color:var(--suave); }
+  .footer{
+    position:fixed; bottom:5mm; left:0; right:0; text-align:center;
+    font-size:7.2pt; color:#94A3B8;
+  }
+  .badge{
+    display:inline-block; background:#E3F2FD; color:#0D47A1; border-radius:1.5mm;
+    padding:.4mm 2mm; font-size:7.8pt; font-weight:600; margin-right:1mm;
+  }
+</style>
+</head>
+<body>
+
+
+<!-- ================= PORTADA ================= -->
+<div class="cover">
+  <div class="grid"></div>
+  <div class="glow"></div>
+
+  <div class="label">Manual técnico</div>
+  <h1>BoletaPrint<br>Urovo</h1>
+  <div class="bar"></div>
+  <div class="sub">Arquitectura, integración con el SDK Urovo y funcionamiento interno de la app de impresión de boletas electrónicas.</div>
+
+  <div class="meta">
+    <b>Paquete:</b> cl.boletaprint.urovo<br>
+    <b>Plataforma:</b> Android 8.1 · API 27 · Urovo i9100 / i9000S<br>
+    <b>SDK:</b> Urovo platform_sdk_v4.1.0326<br>
+    <b>Build:</b> AGP 8.2.2 · Gradle 8.4 · Java 8<br>
+    <b>Documento:</b> v1.0 · noviembre 2026
+  </div>
+
+  <div class="chips">
+    <div class="chip">PrintService</div>
+    <div class="chip">PdfRenderer</div>
+    <div class="chip">Foreground Service</div>
+    <div class="chip">PrinterManager</div>
+  </div>
+
+  <div class="foot">
+    Documento de diseño e implementación. Describe el código entregado, las decisiones tomadas y las pruebas realizadas sobre el equipo físico.
+  </div>
+</div>
+
+<!-- ================= ÍNDICE ================= -->
+<div class="toc">
+  <h2 style="margin-bottom:3.5mm;font-size:16pt;">Contenido</h2>
+  <ol>
+    <li>Resumen y objetivos</li>
+    <li>Restricciones y decisiones de diseño</li>
+    <li>Entorno de compilación</li>
+    <li>Arquitectura general</li>
+    <li>Componentes del sistema</li>
+    <li>PrintService: flujo y contrato de hilos</li>
+    <li>Pipeline de renderizado PDF</li>
+    <li>Integración con el SDK Urovo</li>
+    <li>Botón flotante y servicio en primer plano</li>
+    <li>Entradas PDF y búsqueda de archivos</li>
+    <li>Preferencias y unidades</li>
+    <li>Estructura del proyecto</li>
+    <li>Compilación y despliegue</li>
+    <li>Pruebas realizadas y evidencia</li>
+    <li>Limitaciones y riesgos</li>
+    <li>Mantenimiento y extensiones</li>
+    <li>Glosario</li>
+  </ol>
+</div>
+
+<div class="ok">
+  <b>Alcance:</b> este manual está dirigido a quien mantenga, audite o modifique la app. Explica el código Java, el manifiesto, la integración con el SDK propietario y el entorno de build.
+</div>
+
+<!-- ================= 1 ================= -->
+<div class="section">
+  <h2><span class="num">1</span>Resumen y objetivos</h2>
+
+  <p><b>BoletaPrint Urovo</b> es una aplicación Android nativa que permite imprimir en la impresora térmica interna de los equipos Urovo i9100 / i9000S los PDF generados por <b>e-Boleta</b>, la app del Servicio de Impuestos Internos de Chile.</p>
+
+  <h3>Objetivos funcionales</h3>
+  <ul>
+    <li>Exponer una impresora llamada <b>“Urovo 58 mm”</b> en el diálogo de impresión de Android.</li>
+    <li>Recibir PDF por <code>ACTION_SEND</code> y <code>ACTION_VIEW</code> para imprimir directamente.</li>
+    <li>Ofrecer un <b>botón flotante</b> sobre e-Boleta que imprima el último PDF descargado.</li>
+    <li>Permitir imprimir el último PDF, elegir un PDF o hacer una página de prueba desde la app.</li>
+    <li>Ajustar contraste y avance de papel sin recompilar.</li>
+  </ul>
+
+  <h3>Objetivos no funcionales</h3>
+  <ul>
+    <li>No modificar, repackaging ni interceptar e-Boleta.</li>
+    <li>No requerir root ni permisos de sistema.</li>
+    <li>Funcionar sin conexión a internet.</li>
+    <li>Serializar todo acceso a la impresora para evitar corrupción del estado nativo.</li>
+    <li>Mantener compatibilidad con Android 8.1 y el firmware del equipo.</li>
+  </ul>
+
+  <div class="warn">
+    <b>Fuera de alcance:</b> emitir boletas, firmar documentos, enviar al SII, seleccionar impresora predeterminada del sistema, impresión por red o Bluetooth y soporte de otras marcas de impresoras.
+  </div>
+</div>
+
+<!-- ================= 2 ================= -->
+<div class="section">
+  <h2><span class="num">2</span>Restricciones y decisiones de diseño</h2>
+
+  <table>
+    <tr><th style="width:32%;">Restricción</th><th>Decisión adoptada</th></tr>
+    <tr><td>No se puede modificar ni repackaging e-Boleta.</td><td>Se usan puntos de integración estándar de Android: <code>PrintService</code>, <code>ACTION_SEND</code> y <code>ACTION_VIEW</code>.</td></tr>
+    <tr><td>Android 8.1 / API 27 y almacenamiento legado.</td><td><code>targetSdk 27</code>, <code>minSdk 26</code>, <code>compileSdk 34</code> y lectura directa de <code>/sdcard/Download</code>.</td></tr>
+    <tr><td>Impresora interna de 58 mm, 203 dpi.</td><td>Ancho fijo de <b>384 puntos</b> y render monócromo con umbral configurable.</td></tr>
+    <tr><td>El SDK Urovo exige acceso serializado al servicio nativo.</td><td>Un <code>ReentrantLock</code> estático envuelve cada sesión de impresión.</td></tr>
+    <tr><td>El spooler de Android puede reutilizar el proceso del servicio.</td><td>Los métodos de <code>PrintJob</code> se ejecutan en el hilo principal; el render en un hilo aparte.</td></tr>
+    <tr><td>No se puede fijar una impresora predeterminada desde una app normal.</td><td>Se ofrecen el botón flotante y el acceso directo por Compartir para reducir la fricción.</td></tr>
+    <tr><td>El PDF puede traer márgenes blancos grandes.</td><td>Recorte automático al contenido antes de imprimir y avance final configurable.</td></tr>
+  </table>
+
+  <h3>Decisiones clave</h3>
+  <div class="cols">
+    <div class="col blue">
+      <h4>Integración no invasiva</h4>
+      <ul>
+        <li>PrintService estándar.</li>
+        <li>Intent filters públicos.</li>
+        <li>Sin hooks ni accessibility service.</li>
+      </ul>
+    </div>
+    <div class="col blue">
+      <h4>Salida única</h4>
+      <ul>
+        <li>Todas las rutas terminan en <code>PdfPrinter</code>.</li>
+        <li>Un solo lock de hardware.</li>
+        <li>Mismos ajustes para todas las rutas.</li>
+      </ul>
+    </div>
+    <div class="col orange">
+      <h4>Operación simple</h4>
+      <ul>
+        <li>Botón flotante para reimpresión.</li>
+        <li>Compartir como atajo principal.</li>
+        <li>Valores por defecto probados en terreno.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 3 ================= -->
+<div class="section">
+  <h2><span class="num">3</span>Entorno de compilación</h2>
+
+  <div class="kv">
+    <div class="k">Lenguaje</div><div>Java 8 (source/target compatibility 1.8)</div>
+    <div class="k">SDK de Android</div><div>compileSdk 34 · minSdk 26 · targetSdk 27</div>
+    <div class="k">Android Gradle Plugin</div><div>8.2.2</div>
+    <div class="k">Gradle</div><div>8.4 (wrapper del proyecto)</div>
+    <div class="k">JDK de build</div><div>JDK 17 o superior (probado con JDK 21)</div>
+    <div class="k">SDK Urovo</div><div><code>app/libs/platform_sdk_v4.1.0326.jar</code></div>
+    <div class="k">Paquete</div><div><code>cl.boletaprint.urovo</code></div>
+    <div class="k">Build de prueba</div><div><code>app-debug.apk</code> (firma debug)</div>
+  </div>
+
+  <h3>Dependencias</h3>
+  <pre><span class="c">// app/build.gradle</span>
+android {
+    namespace <span class="s">'cl.boletaprint.urovo'</span>
+    compileSdk <span class="k">34</span>
+    defaultConfig {
+        applicationId <span class="s">"cl.boletaprint.urovo"</span>
+        minSdk <span class="k">26</span>
+        targetSdk <span class="k">27</span>
+        versionCode <span class="k">1</span>
+        versionName <span class="s">"1.0"</span>
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation files(<span class="s">'libs/platform_sdk_v4.1.0326.jar'</span>)
+}</pre>
+
+  <div class="tip">
+    <b>Sin AndroidX:</b> el proyecto usa solo APIs del framework (<code>android.*</code>). No hay dependencias externas aparte del JAR de Urovo, lo que reduce el tamaño y los conflictos en Android 8.1.
+  </div>
+
+  <div class="warn">
+    <b>Nota:</b> el APK generado es de depuración. Para distribución se debe crear un keystore, configurar <code>signingConfigs</code> y generar un release firmado.
+  </div>
+</div>
+
+<!-- ================= 4 ================= -->
+<div class="section">
+  <h2><span class="num">4</span>Arquitectura general</h2>
+
+  <p>La app se organiza en tres capas: <b>entradas</b> (cómo llega el PDF), <b>núcleo</b> (renderizado y control) y <b>salida</b> (SDK Urovo y hardware).</p>
+
+  <div class="diagram">
+    <div class="title">Diagrama de bloques</div>
+    <div class="flow">
+      <div class="box">e-Boleta<br><span class="small">Compartir / Imprimir</span></div>
+      <div class="arrow">→</div>
+      <div class="box">PrintService<br><span class="small">Urovo 58 mm</span></div>
+      <div class="arrow">→</div>
+      <div class="box">PdfPrinter<br><span class="small">render + recorte</span></div>
+      <div class="arrow">→</div>
+      <div class="box">PrinterHelper<br><span class="small">lock + SDK</span></div>
+      <div class="arrow">→</div>
+      <div class="box dark">Impresora<br><span class="small">58 mm / 203 dpi</span></div>
+    </div>
+    <div class="flow" style="margin-top:3mm;">
+      <div class="box orange">PrintPdfActivity<br><span class="small">ACTION_SEND / VIEW</span></div>
+      <div class="arrow">→</div>
+      <div class="box orange">PdfFinder<br><span class="small">último PDF</span></div>
+      <div class="arrow">→</div>
+      <div class="box orange">OverlayService<br><span class="small">botón flotante</span></div>
+      <div class="arrow">→</div>
+      <div class="box orange">MainActivity<br><span class="small">pruebas y ajustes</span></div>
+      <div class="arrow">→</div>
+      <div class="box">PdfPrinter</div>
+    </div>
+  </div>
+
+  <h3>Principio de salida única</h3>
+  <p>Todas las rutas de impresión convergen en <code>PdfPrinter.print()</code>. Eso garantiza que el ancho, el umbral, el recorte y el avance de papel sean idénticos sin importar si la boleta llegó por el diálogo de Android, por Compartir o por el botón flotante.</p>
+
+  <div class="diagram">
+    <div class="title">Flujo de un trabajo de impresión</div>
+    <div class="flow">
+      <div class="box">PDF de entrada</div>
+      <div class="arrow">→</div>
+      <div class="box">copia a caché</div>
+      <div class="arrow">→</div>
+      <div class="box">PdfRenderer<br>384 px</div>
+      <div class="arrow">→</div>
+      <div class="box">recorte<br>de blancos</div>
+      <div class="arrow">→</div>
+      <div class="box">tiras ≤ 1800 px</div>
+      <div class="arrow">→</div>
+      <div class="box">monocromo</div>
+      <div class="arrow">→</div>
+      <div class="box">printBitmap()</div>
+      <div class="arrow">→</div>
+      <div class="box">avance final</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 5 ================= -->
+<div class="section">
+  <h2><span class="num">5</span>Componentes del sistema</h2>
+
+  <table>
+    <tr><th style="width:24%;">Componente</th><th style="width:17%;">Tipo</th><th>Responsabilidad</th></tr>
+    <tr><td><b>MainActivity</b></td><td>Activity</td><td>Diagnóstico, permisos, pruebas, ajustes, registro y lanzamiento del overlay.</td></tr>
+    <tr><td><b>UrovoPrintService</b></td><td>PrintService</td><td>Publica “Urovo 58 mm”, recibe trabajos del spooler y los procesa.</td></tr>
+    <tr><td><b>PrinterDiscoverySession</b></td><td>Inner class</td><td>Anuncia la impresora y sus capacidades al framework.</td></tr>
+    <tr><td><b>PdfPrinter</b></td><td>Utilidad</td><td>Renderiza, recorta, divide, convierte a B/N e imprime.</td></tr>
+    <tr><td><b>PrinterHelper</b></td><td>Utilidad</td><td>Envuelve <code>PrinterManager</code>, serializa acceso y define estados.</td></tr>
+    <tr><td><b>OverlayService</b></td><td>Service</td><td>Mantiene el botón flotante y ejecuta la impresión del último PDF.</td></tr>
+    <tr><td><b>PrintPdfActivity</b></td><td>Activity</td><td>Recibe PDF por Intent, muestra confirmación y ejecuta la impresión.</td></tr>
+    <tr><td><b>PdfFinder</b></td><td>Utilidad</td><td>Busca y ordena PDFs en Descargas y Documentos.</td></tr>
+    <tr><td><b>AppPrefs</b></td><td>Utilidad</td><td>Persistencia de umbral, avances y posición del botón.</td></tr>
+    <tr><td><b>TestPrintAdapter</b></td><td>PrintDocumentAdapter</td><td>Genera un PDF de prueba para validar el diálogo de Android.</td></tr>
+  </table>
+
+  <h3>Manifiesto</h3>
+  <pre><span class="c">&lt;!-- Permiso normal del firmware Urovo --&gt;</span>
+&lt;uses-permission android:name=<span class="s">"smartpos.deviceservice.permission.Printer"</span>/&gt;
+&lt;uses-permission android:name=<span class="s">"android.permission.READ_EXTERNAL_STORAGE"</span>/&gt;
+&lt;uses-permission android:name=<span class="s">"android.permission.SYSTEM_ALERT_WINDOW"</span>/&gt;
+&lt;uses-permission android:name=<span class="s">"android.permission.FOREGROUND_SERVICE"</span>/&gt;
+
+&lt;service
+    android:name=<span class="s">".UrovoPrintService"</span>
+    android:exported=<span class="s">"true"</span>
+    android:permission=<span class="s">"android.permission.BIND_PRINT_SERVICE"</span>&gt;
+    &lt;intent-filter&gt;
+        &lt;action android:name=<span class="s">"android.printservice.PrintService"</span>/&gt;
+    &lt;/intent-filter&gt;
+    &lt;meta-data
+        android:name=<span class="s">"android.printservice"</span>
+        android:resource=<span class="s">"@xml/printservice"</span>/&gt;
+&lt;/service&gt;</pre>
+
+  <p class="small">El servicio de impresión debe declararse con <code>BIND_PRINT_SERVICE</code>; de lo contrario el spooler no lo reconoce. El overlay se declara <code>exported="false"</code>.</p>
+</div>
+
+<!-- ================= 6 ================= -->
+<div class="section">
+  <h2><span class="num">6</span>PrintService: flujo y contrato de hilos</h2>
+
+  <h3>Publicación de la impresora</h3>
+  <p><code>onCreatePrinterDiscoverySession()</code> devuelve una sesión que agrega un único <code>PrinterInfo</code> con id local <code>urovo_58mm</code>. Las capacidades declaradas son:</p>
+  <table>
+    <tr><th style="width:34%;">Atributo</th><th>Valor</th></tr>
+    <tr><td>Media size</td><td><code>urovo_58x297</code> · “Urovo 58 mm” · 2286 × 11693 mils</td></tr>
+    <tr><td>Resolución</td><td><code>urovo_203dpi</code> · 203 × 203 dpi</td></tr>
+    <tr><td>Márgenes</td><td><code>Margins.NO_MARGINS</code></td></tr>
+    <tr><td>Color</td><td>Monocromático</td></tr>
+    <tr><td>Dúplex</td><td>Ninguno</td></tr>
+  </table>
+
+  <h3>Contrato de hilos</h3>
+  <p>El framework de impresión exige que los métodos de <code>PrintJob</code> se invoquen desde el <b>hilo principal</b> del proceso del servicio. La primera versión ejecutaba <code>start()</code> dentro de un hilo de trabajo y produjo:</p>
+  <pre>java.lang.IllegalAccessError: must be called from the main thread
+    at android.printservice.PrintJob.start</pre>
+
+  <p>La corrección consistió en mover la apertura del trabajo al hilo principal y dejar solo el renderizado en segundo plano:</p>
+
+  <div class="cols">
+    <div class="col blue">
+      <h4>Hilo principal</h4>
+      <ul>
+        <li><code>printJob.start()</code></li>
+        <li><code>getDocument()</code></li>
+        <li><code>getData()</code></li>
+        <li><code>setProgress()</code> / <code>setStatus()</code></li>
+        <li><code>complete()</code> / <code>fail()</code> / <code>cancel()</code></li>
+      </ul>
+    </div>
+    <div class="col orange">
+      <h4>Hilo de trabajo</h4>
+      <ul>
+        <li>Copia del <code>ParcelFileDescriptor</code></li>
+        <li><code>PdfRenderer</code> y recorte</li>
+        <li>Conversión a monocromo</li>
+        <li>Llamadas al SDK Urovo</li>
+        <li>Notificación de resultado al hilo principal</li>
+      </ul>
+    </div>
+  </div>
+
+  <pre><span class="c">// UrovoPrintService.java (resumen)</span>
+<span class="k">@Override</span>
+<span class="k">protected void</span> onPrintJobQueued(<span class="k">final</span> PrintJob printJob) {
+    mainHandler.post(<span class="k">new</span> Runnable() {
+        <span class="k">public void</span> run() { startJob(printJob); }
+    });
+}
+
+<span class="k">private void</span> startJob(PrintJob printJob) {
+    <span class="k">if</span> (!printJob.start()) <span class="k">return</span>;
+
+    PrintDocument document = printJob.getDocument();
+    ParcelFileDescriptor data = document.getData();
+    printJob.setProgress(<span class="s">0.05f</span>);
+
+    AtomicBoolean cancelled = <span class="k">new</span> AtomicBoolean(<span class="k">false</span>);
+    cancelFlags.put(printJob.getId(), cancelled);
+
+    <span class="k">new</span> Thread(() -&gt;
+        processJob(printJob, data, cancelled), <span class="s">"UrovoPrintJob"</span>).start();
+}</pre>
+
+  <h3>Cancelación</h3>
+  <p>Un <code>ConcurrentHashMap&lt;PrintJobId, AtomicBoolean&gt;</code> guarda la bandera de cancelación de cada trabajo. <code>onRequestCancelPrintJob()</code> la activa y llama a <code>printJob.cancel()</code>; el hilo de render consulta la bandera entre páginas y entre tiras.</p>
+
+  <div class="tip">
+    <b>Regla de mantenimiento:</b> cualquier método nuevo de <code>PrintJob</code> que se agregue debe ejecutarse en el hilo principal. Si se necesita trabajo pesado, se envía a un <code>Thread</code> o <code>Executor</code>.
+  </div>
+</div>
+
+<!-- ================= 7 ================= -->
+<div class="section">
+  <h2><span class="num">7</span>Pipeline de renderizado PDF</h2>
+
+  <p><code>PdfPrinter</code> es el corazón del procesamiento. Convierte cada página del PDF en una imagen de <b>384 px de ancho</b>, la recorta y la envía al SDK en tiras de altura controlada.</p>
+
+  <div class="kv">
+    <div class="k">Ancho de impresión</div><div><code>PRINT_WIDTH = 384</code> px (58 mm × 203 dpi)</div>
+    <div class="k">Altura máxima por tira</div><div><code>MAX_STRIP_HEIGHT = 1800</code> px</div>
+    <div class="k">Margen de seguridad</div><div><code>SAFETY_MARGIN = 4</code> px arriba y abajo</div>
+    <div class="k">Modo de render</div><div><code>PdfRenderer.Page.RENDER_MODE_FOR_PRINT</code></div>
+    <div class="k">Fondo</div><div>Blanco opaco antes de dibujar la página</div>
+  </div>
+
+  <h3>Escalado</h3>
+  <pre><span class="k">float</span> scale = PRINT_WIDTH / (<span class="k">float</span>) page.getWidth();
+<span class="k">int</span> fullHeight = Math.max(<span class="k">1</span>, Math.round(page.getHeight() * scale));
+
+Bitmap rendered = Bitmap.createBitmap(
+        PRINT_WIDTH, fullHeight, Bitmap.Config.ARGB_8888);
+Canvas canvas = <span class="k">new</span> Canvas(rendered);
+canvas.drawColor(Color.WHITE);
+
+Matrix matrix = <span class="k">new</span> Matrix();
+matrix.setScale(scale, scale);
+page.render(rendered, <span class="k">null</span>, matrix,
+        PdfRenderer.Page.RENDER_MODE_FOR_PRINT);</pre>
+
+  <p>La boleta típica de e-Boleta mide 297 × 666 pt. Al escalar a 384 px de ancho, la altura resultante es de 861 px. Luego el recorte elimina los blancos superior e inferior.</p>
+
+  <h3>Recorte al contenido</h3>
+  <p><code>trimToContent()</code> recorre las filas de la página y busca la primera y la última fila con algún píxel cuya luminancia sea menor que el umbral. Añade 4 px de margen y devuelve un bitmap recortado. Si no encuentra contenido, la página se omite.</p>
+
+  <pre><span class="c">// Detección de contenido por fila</span>
+<span class="k">int</span> luminance = (r * <span class="k">299</span> + g * <span class="k">587</span> + b * <span class="k">114</span>) / <span class="k">1000</span>;
+<span class="k">if</span> (luminance &lt; threshold) { hasContent = <span class="k">true</span>; <span class="k">break</span>; }
+
+<span class="c">// Recorte final</span>
+<span class="k">return</span> Bitmap.createBitmap(page, <span class="k">0</span>, top, width, bottom - top + <span class="k">1</span>);</pre>
+
+  <div class="tip">
+    <b>Por qué recortar:</b> el diálogo de Android genera PDFs con la altura completa del papel (hasta 11,7 pulgadas), aunque el contenido ocupe solo una fracción. Sin recorte se desperdiciaba casi todo el rollo.
+  </div>
+
+  <h3>División en tiras</h3>
+  <p>Si el contenido recortado supera los 1800 px, se divide en tiras verticales. Cada tira se convierte a blanco y negro y se envía con <code>printBitmap()</code>. Entre tiras se aplica el <b>avance de papel</b> configurado (16 puntos por defecto).</p>
+
+  <h3>Conversión a monocromo</h3>
+  <pre><span class="c">// PrinterHelper.toMonochrome()</span>
+<span class="k">int</span> luminance = (r * <span class="k">299</span> + g * <span class="k">587</span> + b * <span class="k">114</span>) / <span class="k">1000</span>;
+pixels[i] = luminance &lt; threshold ? Color.BLACK : Color.WHITE;</pre>
+
+  <p>Los píxeles con transparencia se componen sobre blanco antes de calcular la luminancia. El umbral se lee de <code>AppPrefs</code> y por defecto es 160.</p>
+
+  <h3>Avance final</h3>
+  <p>Al terminar todas las páginas se aplica <code>endFeedDots</code> una sola vez (160 puntos ≈ 2 cm por defecto). El envío se hace en bloques de 64 puntos para que el firmware procese el avance de forma confiable.</p>
+</div>
+
+<!-- ================= 8 ================= -->
+<div class="section">
+  <h2><span class="num">8</span>Integración con el SDK Urovo</h2>
+
+  <p>El SDK se distribuye como <code>platform_sdk_v4.1.0326.jar</code> y expone la clase <code>android.device.PrinterManager</code>. La app la envuelve en <code>PrinterHelper</code>.</p>
+
+  <h3>Permiso</h3>
+  <pre>&lt;uses-permission android:name=<span class="s">"smartpos.deviceservice.permission.Printer"</span>/&gt;</pre>
+  <p>En el firmware probado el permiso es de nivel <b>normal</b> y se concede en la instalación (<code>granted=true</code>). No se requiere firma del fabricante ni app de sistema.</p>
+
+  <h3>Sesión de impresión</h3>
+  <pre><span class="c">// PrinterHelper.Session</span>
+PRINT_LOCK.lock();
+PrinterManager printer = <span class="k">new</span> PrinterManager();
+<span class="k">int</span> open = printer.open();
+<span class="k">int</span> status = printer.getStatus();
+<span class="k">if</span> (status != PRNSTS_OK) <span class="k">throw new</span> IOException(...);
+
+printer.setupPage(<span class="k">384</span>, -<span class="k">1</span>);
+printer.clearPage();
+printer.drawBitmap(bitmap, <span class="k">0</span>, <span class="k">0</span>);
+printer.printPage(<span class="k">0</span>);
+printer.paperFeed(feedDots);
+printer.close();
+PRINT_LOCK.unlock();</pre>
+
+  <h3>Estados de la impresora</h3>
+  <table>
+    <tr><th style="width:22%;">Código</th><th style="width:28%;">Constante</th><th>Significado</th></tr>
+    <tr><td>0</td><td><code>PRNSTS_OK</code></td><td>Lista para imprimir</td></tr>
+    <tr><td>-1</td><td><code>PRNSTS_OUT_OF_PAPER</code></td><td>Sin papel</td></tr>
+    <tr><td>-2</td><td><code>PRNSTS_OVER_HEAT</code></td><td>Sobrecalentamiento</td></tr>
+    <tr><td>-3</td><td><code>PRNSTS_UNDER_VOLTAGE</code></td><td>Voltaje bajo</td></tr>
+    <tr><td>-4</td><td><code>PRNSTS_BUSY</code></td><td>Ocupada</td></tr>
+    <tr><td>-256</td><td><code>PRNSTS_ERR</code></td><td>Error general</td></tr>
+    <tr><td>-257</td><td><code>PRNSTS_ERR_DRIVER</code></td><td>Error de driver</td></tr>
+  </table>
+
+  <h3>Serialización</h3>
+  <p>Un <code>ReentrantLock(true)</code> estático protege todo el ciclo <code>open() → print → close()</code>. Esto evita que el PrintService, el botón flotante y la pantalla principal abran el dispositivo al mismo tiempo. El lock se libera siempre en <code>finally</code> o en <code>Session.close()</code>.</p>
+</div>
+<div class="section">
+  <h2><span class="num">9</span>Botón flotante y servicio en primer plano</h2>
+
+  <p><code>OverlayService</code> es un <code>Service</code> en primer plano que agrega una vista al <code>WindowManager</code> con el permiso <code>SYSTEM_ALERT_WINDOW</code>.</p>
+
+  <h3>Ventana</h3>
+  <pre><span class="k">int</span> type = Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O
+        ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+        : WindowManager.LayoutParams.TYPE_PHONE;
+
+overlayParams = <span class="k">new</span> WindowManager.LayoutParams(
+        size, size, type,
+        FLAG_NOT_FOCUSABLE | FLAG_NOT_TOUCH_MODAL,
+        PixelFormat.TRANSLUCENT);
+overlayParams.gravity = Gravity.TOP | Gravity.START;</pre>
+
+  <div class="kv">
+    <div class="k">Tamaño</div><div>64 dp, con icono de 34 dp</div>
+    <div class="k">Posición inicial</div><div>Borde derecho, 240 dp desde arriba</div>
+    <div class="k">Persistencia</div><div><code>AppPrefs.getOverlayX/Y()</code></div>
+    <div class="k">Arrastre</div><div><code>ACTION_MOVE</code> con <code>touchSlop</code></div>
+    <div class="k">Toque</div><div>Si no hubo movimiento, imprime el último PDF</div>
+  </div>
+
+  <h3>Notificación</h3>
+  <p>El servicio crea el canal <code>boletaprint_overlay</code> con importancia baja y llama a <code>startForeground()</code>. La notificación permite abrir la app o detener el botón. Al destruirse, se llama a <code>stopForeground(true)</code>.</p>
+
+  <h3>Flujo de impresión</h3>
+  <ol>
+    <li>Verifica <code>READ_EXTERNAL_STORAGE</code>.</li>
+    <li>Busca el PDF con <code>PdfFinder.findLatestPdf()</code>.</li>
+    <li>Muestra un <code>Toast</code> con el nombre del archivo.</li>
+    <li>Lanza un hilo que llama a <code>PdfPrinter.print()</code>.</li>
+    <li>Vuelve al hilo principal para mostrar el resultado.</li>
+  </ol>
+
+  <div class="tip">
+    <b>Detalle:</b> la bandera <code>printing</code> es <code>volatile</code> y evita dos impresiones simultáneas desde el botón.
+  </div>
+</div>
+
+<!-- ================= 10 ================= -->
+<div class="section">
+  <h2><span class="num">10</span>Entradas PDF y búsqueda de archivos</h2>
+
+  <h3>PrintPdfActivity</h3>
+  <p>Se declara con dos intent filters:</p>
+  <table>
+    <tr><th style="width:32%;">Acción</th><th>Uso</th></tr>
+    <tr><td><code>android.intent.action.SEND</code></td><td>Compartir un PDF desde e-Boleta u otra app.</td></tr>
+    <tr><td><code>android.intent.action.VIEW</code></td><td>Abrir un PDF con “Imprimir Urovo”.</td></tr>
+  </table>
+
+  <p>La URI se obtiene de <code>getData()</code>, de <code>EXTRA_STREAM</code> o del <code>ClipData</code>. El nombre visible se consulta con <code>OpenableColumns.DISPLAY_NAME</code> y, si falla, se usa el último segmento de la URI.</p>
+
+  <h3>Copia a caché</h3>
+  <p><code>PdfPrinter</code> copia el contenido a un archivo temporal en <code>getCacheDir()</code> antes de abrirlo con <code>ParcelFileDescriptor</code>. Esto permite trabajar con URIs de <code>content://</code> y elimina el archivo al terminar.</p>
+
+  <h3>PdfFinder</h3>
+  <div class="kv">
+    <div class="k">Carpetas</div><div><code>Download</code> y <code>Documents</code> (API + rutas <code>/sdcard</code>)</div>
+    <div class="k">Profundidad</div><div>Hasta 2 niveles de subcarpetas</div>
+    <div class="k">Filtro</div><div>Extensión <code>.pdf</code> y tamaño &gt; 100 bytes</div>
+    <div class="k">Orden</div><div><code>lastModified</code> descendente</div>
+    <div class="k">Preferencia</div><div>Primero archivos cuyo nombre contiene “boleta”</div>
+  </div>
+
+  <div class="warn">
+    <b>Limitación:</b> en Android 10+ el acceso directo a <code>/sdcard/Download</code> deja de funcionar con <code>targetSdk 27</code>. Si se sube el target, <code>PdfFinder</code> debe migrar a <code>MediaStore</code> o <code>SAF</code>.
+  </div>
+</div>
+
+<!-- ================= 11 ================= -->
+<div class="section">
+  <h2><span class="num">11</span>Preferencias y unidades</h2>
+
+  <p><code>AppPrefs</code> usa un único archivo <code>SharedPreferences</code> llamado <code>boletaprint_prefs</code>.</p>
+
+  <table>
+    <tr><th style="width:24%;">Clave</th><th style="width:20%;">Tipo</th><th style="width:16%;">Default</th><th>Rango / uso</th></tr>
+    <tr><td><code>threshold</code></td><td>int</td><td>160</td><td>1–254 · umbral de negro</td></tr>
+    <tr><td><code>feed</code></td><td>int</td><td>16</td><td>0–160 · puntos entre tiras</td></tr>
+    <tr><td><code>end_feed</code></td><td>int</td><td>160</td><td>0–400 · puntos al final</td></tr>
+    <tr><td><code>auto_feed</code></td><td>boolean</td><td>true</td><td>Activa todos los avances</td></tr>
+    <tr><td><code>overlay_x</code></td><td>int</td><td>-1</td><td>Posición X del botón</td></tr>
+    <tr><td><code>overlay_y</code></td><td>int</td><td>-1</td><td>Posición Y del botón</td></tr>
+  </table>
+
+  <h3>Conversión de unidades</h3>
+  <p>La impresora trabaja a <b>203 dpi</b>, es decir, <b>8 puntos por milímetro</b>:</p>
+  <table>
+    <tr><th style="width:30%;">Puntos</th><th style="width:30%;">Milímetros</th><th>Uso típico</th></tr>
+    <tr><td>16</td><td>2 mm</td><td>Separación entre tiras</td></tr>
+    <tr><td>80</td><td>10 mm</td><td>Avance final corto</td></tr>
+    <tr><td>160</td><td>20 mm</td><td>Avance final por defecto</td></tr>
+    <tr><td>240</td><td>30 mm</td><td>Margen amplio para cortar</td></tr>
+    <tr><td>400</td><td>50 mm</td><td>Máximo configurable</td></tr>
+  </table>
+
+  <div class="tip">
+    <b>Fórmula:</b> <code>mm = puntos / 8</code>. El ancho de 384 puntos corresponde a 48 mm útiles de impresión dentro del papel de 58 mm.
+  </div>
+</div>
+
+<!-- ================= 12 ================= -->
+<div class="section">
+  <h2><span class="num">12</span>Estructura del proyecto</h2>
+
+  <pre>save-me/
+├── build.gradle                 <span class="c">// AGP 8.2.2</span>
+├── settings.gradle
+├── gradle.properties
+├── local.properties             <span class="c">// sdk.dir</span>
+├── gradlew / gradlew.bat
+├── README.md
+├── docs/
+│   ├── manual_usuario.html
+│   ├── manual_tecnico.html
+│   ├── Manual_Usuario_BoletaPrint_Urovo.pdf
+│   ├── Manual_Tecnico_BoletaPrint_Urovo.pdf
+│   └── img/
+└── app/
+    ├── build.gradle
+    ├── libs/
+    │   └── platform_sdk_v4.1.0326.jar
+    └── src/main/
+        ├── AndroidManifest.xml
+        ├── java/cl/boletaprint/urovo/
+        │   ├── MainActivity.java
+        │   ├── UrovoPrintService.java
+        │   ├── PrinterHelper.java
+        │   ├── PdfPrinter.java
+        │   ├── PdfFinder.java
+        │   ├── OverlayService.java
+        │   ├── PrintPdfActivity.java
+        │   ├── TestPrintAdapter.java
+        │   └── AppPrefs.java
+        └── res/
+            ├── layout/
+            ├── values/
+            ├── xml/printservice.xml
+            └── drawable/</pre>
+
+  <h3>Archivos críticos</h3>
+  <table>
+    <tr><th style="width:34%;">Archivo</th><th>Si se modifica…</th></tr>
+    <tr><td><code>PdfPrinter.java</code></td><td>Cambia el ancho, el recorte, la calidad o el manejo de páginas.</td></tr>
+    <tr><td><code>PrinterHelper.java</code></td><td>Cambia el contrato con el SDK, los estados o el bloqueo.</td></tr>
+    <tr><td><code>UrovoPrintService.java</code></td><td>Cambia la integración con el spooler y el contrato de hilos.</td></tr>
+    <tr><td><code>AndroidManifest.xml</code></td><td>Cambia permisos, componentes o intent filters.</td></tr>
+    <tr><td><code>AppPrefs.java</code></td><td>Cambia valores por defecto o rangos de ajustes.</td></tr>
+  </table>
+</div>
+
+<!-- ================= 13 ================= -->
+<div class="section">
+  <h2><span class="num">13</span>Compilación y despliegue</h2>
+
+  <h3>Requisitos</h3>
+  <ul>
+    <li>Android SDK con plataformas 26, 30 y 34 y build-tools 34.</li>
+    <li>JDK 17 o superior.</li>
+    <li>ADB y depuración USB habilitada en el equipo.</li>
+    <li>El JAR <code>platform_sdk_v4.1.0326.jar</code> en <code>app/libs/</code>.</li>
+  </ul>
+
+  <h3>Build</h3>
+  <pre>gradle assembleDebug
+
+<span class="c"># o con el wrapper incluido</span>
+gradlew.bat assembleDebug</pre>
+
+  <p>El APK queda en <code>app/build/outputs/apk/debug/app-debug.apk</code>.</p>
+
+  <h3>Instalación</h3>
+  <pre>adb install -r app\build\outputs\apk\debug\app-debug.apk
+adb shell am start -n cl.boletaprint.urovo/.MainActivity</pre>
+
+  <h3>Permisos por ADB (opcional, para pruebas)</h3>
+  <pre>adb shell appops set cl.boletaprint.urovo SYSTEM_ALERT_WINDOW allow
+adb shell pm grant cl.boletaprint.urovo android.permission.READ_EXTERNAL_STORAGE</pre>
+
+  <h3>Verificación del servicio</h3>
+  <pre>adb shell dumpsys print | grep -A 5 boletaprint
+adb shell dumpsys activity services cl.boletaprint.urovo</pre>
+
+  <div class="warn">
+    <b>Firma:</b> el APK actual usa la clave de depuración. Para producción se debe generar un keystore y firmar el release; de lo contrario Android puede rechazar actualizaciones entre equipos.
+  </div>
+</div>
+
+<!-- ================= 14 ================= -->
+<div class="section">
+  <h2><span class="num">14</span>Pruebas realizadas y evidencia</h2>
+
+  <p>Todas las pruebas se ejecutaron en un Urovo i9000S (reportado como i9100 por <code>Build.MODEL</code>), Android 8.1.0, API 27, con el SDK <code>platform_sdk_v4.1.0326</code>.</p>
+
+  <table>
+    <tr><th style="width:27%;">Prueba</th><th style="width:42%;">Resultado</th><th>Evidencia</th></tr>
+    <tr>
+      <td>Permiso Urovo</td>
+      <td>Concedido en instalación</td>
+      <td><code>granted=true</code></td>
+    </tr>
+    <tr>
+      <td>Apertura del hardware</td>
+      <td>OK</td>
+      <td><code>open()=0</code>, <code>getStatus()=0</code></td>
+    </tr>
+    <tr>
+      <td>Página de prueba</td>
+      <td>Impresión física correcta</td>
+      <td><code>setupPage 384</code>, <code>printPage</code></td>
+    </tr>
+    <tr>
+      <td>Último PDF</td>
+      <td>1 página, 861 px escalados; 629 px tras recorte</td>
+      <td><code>PdfPrinter</code> + <code>printer-srv</code></td>
+    </tr>
+    <tr>
+      <td>Diálogo de Android</td>
+      <td>“Urovo 58 mm” visible y trabajo <b>STATE_COMPLETED</b></td>
+      <td><code>dumpsys print</code></td>
+    </tr>
+    <tr>
+      <td>PrintService tras corrección</td>
+      <td>1 página, 1 tira de 624 px</td>
+      <td><code>Trabajo completado</code></td>
+    </tr>
+    <tr>
+      <td>Botón flotante</td>
+      <td>Imprime el último PDF sobre e-Boleta</td>
+      <td>629 px, sin errores</td>
+    </tr>
+    <tr>
+      <td>Compartir desde e-Boleta</td>
+      <td><code>Boleta_17554435-6-31170.pdf</code> recibido e impreso</td>
+      <td>1292 px, 2 tiras</td>
+    </tr>
+    <tr>
+      <td>Avance final</td>
+      <td>160 puntos enviados en bloques de 64</td>
+      <td>4 llamadas <code>paperFeed</code></td>
+    </tr>
+  </table>
+
+  <h3>Error corregido</h3>
+  <pre>java.lang.IllegalAccessError: must be called from the main thread
+    at android.printservice.PrintJob.start(PrintJob.java)</pre>
+  <p>Se corrigió ejecutando <code>start()</code>, <code>getDocument()</code>, <code>getData()</code>, <code>complete()</code>, <code>fail()</code> y <code>cancel()</code> en el hilo principal. El renderizado sigue en un hilo aparte.</p>
+
+  <div class="ok">
+    <b>Resultado global:</b> las cuatro rutas (diálogo, Compartir, botón flotante y selector) imprimen correctamente en el hardware físico.
+  </div>
+</div>
+
+<!-- ================= 15 ================= -->
+<div class="section">
+  <h2><span class="num">15</span>Limitaciones y riesgos</h2>
+
+  <table>
+    <tr><th style="width:30%;">Limitación</th><th style="width:26%;">Impacto</th><th>Mitigación</th></tr>
+    <tr>
+      <td><code>targetSdk 27</code> y almacenamiento legado</td>
+      <td>No apto para Android 10+ sin cambios</td>
+      <td>Migrar <code>PdfFinder</code> a MediaStore/SAF y subir target.</td>
+    </tr>
+    <tr>
+      <td>Sin impresora predeterminada</td>
+      <td>El usuario debe elegirla en el diálogo</td>
+      <td>Botón flotante y acceso Compartir como atajos.</td>
+    </tr>
+    <tr>
+      <td>Aprobación única del PrintService</td>
+      <td>Android pregunta “¿Usar BoletaPrint Urovo?” la primera vez</td>
+      <td>Documentado en el manual de usuario; aceptar una vez.</td>
+    </tr>
+    <tr>
+      <td>Calidad dependiente del umbral</td>
+      <td>Texto gris o códigos de barra pueden perder definición</td>
+      <td>Ajuste configurable y prueba previa.</td>
+    </tr>
+    <tr>
+      <td>Memoria en PDFs muy altos</td>
+      <td>Riesgo de <code>OutOfMemoryError</code></td>
+      <td>Recorte y tiras; el error se captura y se informa.</td>
+    </tr>
+    <tr>
+      <td>Un solo perfil de impresora</td>
+      <td>No hay selección entre 58/80 mm</td>
+      <td>Constante <code>PRINT_WIDTH</code> y media size parametrizables.</td>
+    </tr>
+    <tr>
+      <td>Sin inicio automático tras reinicio</td>
+      <td>El overlay debe activarse a mano</td>
+      <td>Agregar <code>BOOT_COMPLETED</code> si se requiere.</td>
+    </tr>
+    <tr>
+      <td>Servicio nativo ocupado</td>
+      <td>Una impresión puede quedar bloqueada tras un cierre anormal</td>
+      <td>Reiniciar la app o el equipo para liberar <code>PrinterManager</code>.</td>
+    </tr>
+    <tr>
+      <td>APK de depuración</td>
+      <td>No apto para distribución</td>
+      <td>Crear keystore y build release firmado.</td>
+    </tr>
+  </table>
+
+  <h3>Seguridad y privacidad</h3>
+  <ul>
+    <li>No hay permisos de internet ni código de red.</li>
+    <li>No se envían boletas ni datos a servidores externos.</li>
+    <li>Los PDF se copian temporalmente a la caché y se eliminan al terminar.</li>
+    <li>Los archivos originales permanecen en Descargas/Documentos hasta que el usuario los borre.</li>
+    <li>El overlay no intercepta toques fuera de su vista; usa <code>FLAG_NOT_TOUCH_MODAL</code>.</li>
+  </ul>
+
+  <div class="warn">
+    <b>Datos sensibles:</b> las boletas contienen RUT, nombre y dirección. El equipo debe tratarse como información confidencial y los PDF antiguos deben eliminarse periódicamente.
+  </div>
+</div>
+
+<!-- ================= 16 ================= -->
+<div class="section">
+  <h2><span class="num">16</span>Mantenimiento y extensiones</h2>
+
+  <h3>Cambiar a papel de 80 mm</h3>
+  <ol>
+    <li>Cambiar <code>PRINT_WIDTH = 576</code> en <code>PdfPrinter</code>.</li>
+    <li>Cambiar el media size del <code>PrintService</code> a 3026 mils de ancho (80 mm).</li>
+    <li>Ajustar el layout del test y volver a probar el umbral.</li>
+  </ol>
+
+  <h3>Inicio automático del botón flotante</h3>
+  <ol>
+    <li>Agregar <code>RECEIVE_BOOT_COMPLETED</code> al manifiesto.</li>
+    <li>Crear un <code>BroadcastReceiver</code> que llame a <code>startForegroundService()</code>.</li>
+    <li>Verificar que el usuario ya haya concedido <code>SYSTEM_ALERT_WINDOW</code>.</li>
+  </ol>
+
+  <h3>Otras mejoras posibles</h3>
+  <ul>
+    <li>Selector de rango de páginas en el diálogo de Android.</li>
+    <li>Vista previa del PDF antes de imprimir.</li>
+    <li>Historial de impresiones con nombre y fecha.</li>
+    <li>Exportación del registro a archivo para soporte.</li>
+    <li>Soporte de varias impresoras o perfiles de ancho.</li>
+    <li>Migración a <code>MediaStore</code> para Android moderno.</li>
+  </ul>
+
+  <h3>Checklist antes de publicar una versión</h3>
+  <table>
+    <tr><th style="width:8%;">✓</th><th>Verificación</th></tr>
+    <tr><td></td><td>Compila <code>assembleDebug</code> y <code>assembleRelease</code> sin errores.</td></tr>
+    <tr><td></td><td>La página de prueba imprime acentos, números y línea final.</td></tr>
+    <tr><td></td><td>El diálogo de Android muestra “Urovo 58 mm”.</td></tr>
+    <tr><td></td><td>Compartir desde e-Boleta abre “Imprimir Urovo”.</td></tr>
+    <tr><td></td><td>El botón flotante imprime el último PDF.</td></tr>
+    <tr><td></td><td>El avance final deja papel suficiente para cortar.</td></tr>
+    <tr><td></td><td>El APK está firmado con la clave de producción.</td></tr>
+  </table>
+
+  <div class="ok">
+    <b>Convención:</b> cualquier cambio en el ancho, el umbral o el avance debe probarse primero con la página de prueba y luego con una boleta real.
+  </div>
+</div>
+
+<!-- ================= 17 ================= -->
+<div class="section">
+  <h2><span class="num">17</span>Glosario</h2>
+
+  <table>
+    <tr><th style="width:30%;">Término</th><th>Definición</th></tr>
+    <tr><td><b>PrintService</b></td><td>Componente de Android que implementa una impresora para el diálogo del sistema.</td></tr>
+    <tr><td><b>PrintJob</b></td><td>Trabajo de impresión administrado por el spooler; expone estado, documento y progreso.</td></tr>
+    <tr><td><b>Spooler</b></td><td>Servicio del sistema (<code>com.android.printspooler</code>) que media entre apps y PrintServices.</td></tr>
+    <tr><td><b>PrintDocumentAdapter</b></td><td>Clase que genera el PDF que se enviará al PrintService.</td></tr>
+    <tr><td><b>PdfRenderer</b></td><td>API de Android para abrir y rasterizar páginas de un PDF.</td></tr>
+    <tr><td><b>Punto (dot)</b></td><td>Unidad de la impresora térmica; a 203 dpi hay 8 puntos por milímetro.</td></tr>
+    <tr><td><b>dpi</b></td><td>Puntos por pulgada. La impresora interna usa 203 × 203 dpi.</td></tr>
+    <tr><td><b>Umbral</b></td><td>Valor de luminancia bajo el cual un píxel se imprime negro.</td></tr>
+    <tr><td><b>Overlay</b></td><td>Vista dibujada sobre otras apps mediante <code>SYSTEM_ALERT_WINDOW</code>.</td></tr>
+    <tr><td><b>Content URI</b></td><td>URI <code>content://</code> que identifica un archivo compartido por otra app.</td></tr>
+    <tr><td><b>FileProvider</b></td><td>Proveedor que permite compartir archivos de forma segura entre apps.</td></tr>
+    <tr><td><b>Foreground service</b></td><td>Servicio con notificación persistente que el sistema no detiene fácilmente.</td></tr>
+    <tr><td><b>APK de depuración</b></td><td>Build firmado con la clave de desarrollo, apto para pruebas pero no para distribución.</td></tr>
+  </table>
+
+  <div style="margin-top:10mm;padding-top:5mm;border-top:1px solid var(--borde);" class="small">
+    Manual técnico · BoletaPrint Urovo v1.0 · Paquete <code>cl.boletaprint.urovo</code> · Android 8.1 / API 27.<br>
+    Documento generado a partir del código y de las pruebas realizadas en el equipo físico. Las rutas y nombres de archivo corresponden al proyecto entregado.
+  </div>
+</div>
+
+</body>
+</html>

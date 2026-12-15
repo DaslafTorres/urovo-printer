@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BoletaPrint Urovo</string>
+    <string name="share_title">Imprimir Urovo</string>
+    <string name="print_service_name">Urovo 58 mm</string>
+    <string name="overlay_service_name">Botón flotante BoletaPrint</string>
+    <string name="overlay_notification_title">BoletaPrint Urovo</string>
+    <string name="overlay_notification_text">Botón flotante activo. Toca para imprimir el último PDF.</string>
+    <string name="overlay_notification_stop">Detener</string>
+    <string name="overlay_permission_needed">Activa “Permitir superponer sobre otras apps” para usar el botón flotante.</string>
+    <string name="storage_permission_needed">Concede permiso de almacenamiento para leer los PDF de Descargas.</string>
+    <string name="no_pdf_found">No encontré PDFs en Descargas ni Documentos.</string>
+    <string name="printing">Imprimiendo…</string>
+    <string name="print_ok">Impresión enviada correctamente.</string>
+    <string name="print_error">No se pudo imprimir: %1$s</string>
+    <string name="cancel">Cancelar</string>
+    <string name="print">Imprimir</string>
+    <string name="share_heading">PDF listo para imprimir</string>
+    <string name="share_note">Se enviará a la impresora térmica interna Urovo de 58 mm.</string>
+    <string name="print_service_hint">Servicio instalado. Si no aparece en el diálogo, actívalo en Ajustes → Impresión.</string>
+</resources>

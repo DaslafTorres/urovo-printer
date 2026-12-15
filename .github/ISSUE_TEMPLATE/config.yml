@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Manual de usuario
+    url: https://github.com/DaslafTorres/urovo-printer/blob/main/docs/Manual_Usuario_BoletaPrint_Urovo.pdf
+    about: Guía de uso, ajustes y solución de problemas.
+  - name: Manual técnico
+    url: https://github.com/DaslafTorres/urovo-printer/blob/main/docs/Manual_Tecnico_BoletaPrint_Urovo.pdf
+    about: Arquitectura, integración con el SDK y mantenimiento.

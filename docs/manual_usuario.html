@@ -1,0 +1,620 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Manual de usuario - BoletaPrint Urovo</title>
+<style>
+  :root{
+    --azul:#1565C0; --azul-oscuro:#0D47A1; --naranja:#FF6F00;
+    --texto:#1F2937; --suave:#4B5563; --fondo:#F3F5F8; --borde:#E2E8F0;
+  }
+  *{ box-sizing:border-box; }
+  @page{ size:A4; margin:17mm 15mm 18mm 15mm; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:"Segoe UI",Arial,sans-serif; color:var(--texto);
+    font-size:10pt; line-height:1.5;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  p{ margin:0 0 3mm; }
+  ul,ol{ margin:0 0 3mm; padding-left:6mm; }
+  li{ margin-bottom:1.2mm; }
+  h2{
+    font-size:19pt; color:var(--azul-oscuro); margin:0 0 5mm;
+    padding-bottom:2mm; border-bottom:2px solid var(--naranja);
+    break-after:avoid;
+  }
+  h2 .num{
+    display:inline-block; background:var(--naranja); color:#fff;
+    border-radius:2mm; padding:0 2.5mm; margin-right:3mm;
+    font-size:13pt; line-height:1.5;
+  }
+  h3{ font-size:12.5pt; color:var(--azul); margin:6mm 0 2mm; break-after:avoid; }
+  .section{ break-before:page; }
+  .cover{
+    height:250mm; border-radius:5mm; color:#fff; position:relative; overflow:hidden;
+    background:linear-gradient(135deg,#0D47A1 0%,#1565C0 58%,#1E88E5 100%);
+    padding:26mm 18mm; break-after:page;
+  }
+  .cover .circle1,.cover .circle2{ position:absolute; border-radius:50%; background:rgba(255,255,255,.07); }
+  .cover .circle1{ width:95mm; height:95mm; right:-30mm; top:-25mm; }
+  .cover .circle2{ width:65mm; height:65mm; right:10mm; bottom:-28mm; }
+  .cover .label{
+    font-size:10pt; letter-spacing:4mm; text-transform:uppercase; opacity:.85;
+    margin-bottom:8mm;
+  }
+  .cover h1{ font-size:36pt; line-height:1.1; margin:0 0 5mm; font-weight:700; }
+  .cover .sub{ font-size:14pt; line-height:1.35; max-width:135mm; opacity:.95; margin-bottom:10mm; }
+  .cover .bar{ width:28mm; height:2.5mm; background:var(--naranja); margin-bottom:10mm; }
+  .cover .meta{ font-size:10pt; line-height:1.9; opacity:.95; }
+  .cover .chips{ margin-top:12mm; display:flex; gap:3mm; flex-wrap:wrap; position:relative; z-index:2; }
+  .cover .chip{
+    border:1px solid rgba(255,255,255,.55); border-radius:10mm;
+    padding:1.5mm 4mm; font-size:9pt;
+  }
+  .cover .foot{
+    position:absolute; left:18mm; right:18mm; bottom:14mm;
+    font-size:8.5pt; opacity:.8; border-top:1px solid rgba(255,255,255,.3); padding-top:3mm;
+  }
+  .toc{
+    border:1px solid var(--borde); border-radius:3mm; padding:5mm 6mm;
+    background:#fff; margin-bottom:6mm;
+  }
+  .toc ol{ margin:0; padding-left:5mm; }
+  .toc li{ margin-bottom:1.6mm; font-size:10.5pt; }
+  .toc li span{ color:var(--suave); font-size:9.5pt; }
+  table{ width:100%; border-collapse:collapse; margin:2mm 0 4mm; font-size:9.3pt; break-inside:avoid; }
+  th{ background:var(--azul); color:#fff; text-align:left; padding:2mm; }
+  td{ border-bottom:1px solid var(--borde); padding:2mm; vertical-align:top; }
+  tr:nth-child(even) td{ background:#F8FAFC; }
+  .tip,.warn,.ok{
+    border-radius:0 2mm 2mm 0; padding:3.5mm 4mm; margin:3mm 0 4mm;
+    break-inside:avoid; font-size:9.5pt;
+  }
+  .tip{ background:#FFF8E1; border-left:4px solid var(--naranja); }
+  .warn{ background:#FDECEA; border-left:4px solid #B3261E; }
+  .ok{ background:#E8F5E9; border-left:4px solid #1B7F3A; }
+  .tip b,.warn b,.ok b{ display:inline-block; margin-right:1.5mm; }
+  .steps{ counter-reset:step; list-style:none; padding-left:0; margin:3mm 0 4mm; }
+  .steps li{ counter-increment:step; position:relative; padding-left:9mm; margin-bottom:2.6mm; }
+  .steps li:before{
+    content:counter(step); position:absolute; left:0; top:.2mm;
+    width:6mm; height:6mm; border-radius:50%; background:var(--naranja);
+    color:#fff; font-weight:700; font-size:9pt; text-align:center; line-height:6mm;
+  }
+  .figure{ display:flex; gap:7mm; align-items:flex-start; margin:4mm 0 5mm; break-inside:avoid; }
+  .figure .text{ flex:1; }
+  .phone{
+    width:57mm; flex:0 0 57mm; border:3px solid #1F2937; border-radius:6mm;
+    padding:1mm; background:#000;
+  }
+  .phone img{ width:100%; display:block; border-radius:4.5mm; }
+  .caption{ font-size:8.3pt; color:var(--suave); margin-top:1.5mm; text-align:center; }
+  .cards{ display:flex; gap:3mm; margin:3mm 0 4mm; }
+  .card{
+    flex:1; border:1px solid var(--borde); border-radius:3mm; padding:4mm;
+    background:#fff; break-inside:avoid;
+  }
+  .card .n{
+    display:inline-block; width:7mm; height:7mm; line-height:7mm; text-align:center;
+    border-radius:50%; background:var(--azul); color:#fff; font-weight:700;
+    font-size:9.5pt; margin-bottom:2mm;
+  }
+  .card h4{ margin:0 0 1.5mm; font-size:10.5pt; color:var(--azul-oscuro); }
+  .card p{ font-size:9pt; margin:0; }
+  .kv{ display:grid; grid-template-columns:44mm 1fr; gap:1.2mm 4mm; font-size:9.6pt; margin:2mm 0 4mm; }
+  .kv .k{ color:var(--suave); }
+  .small{ font-size:8.6pt; color:var(--suave); }
+  .footer{
+    position:fixed; bottom:-9mm; left:0; right:0; text-align:center;
+    font-size:7.5pt; color:#94A3B8;
+  }
+  .no-break{ break-inside:avoid; }
+</style>
+</head>
+<body>
+
+
+<!-- ================= PORTADA ================= -->
+<div class="cover">
+  <div class="circle1"></div>
+  <div class="circle2"></div>
+
+  <div class="label">Manual de usuario</div>
+  <h1>BoletaPrint<br>Urovo</h1>
+  <div class="bar"></div>
+  <div class="sub">Impresión de boletas electrónicas del SII en la impresora térmica interna de 58&nbsp;mm.</div>
+
+  <div class="meta">
+    <b>Equipo:</b> Urovo i9100 / i9000S<br>
+    <b>Sistema:</b> Android 8.1<br>
+    <b>Papel:</b> 58 mm · 203 dpi<br>
+    <b>Versión:</b> 1.0 · noviembre 2026
+  </div>
+
+  <div class="chips">
+    <div class="chip">Servicio de impresión</div>
+    <div class="chip">Botón flotante</div>
+    <div class="chip">Compartir PDF</div>
+  </div>
+
+  <div class="foot">
+    BoletaPrint no modifica ni reemplaza a e-Boleta. Solo recibe los PDF que e-Boleta genera y los envía a la impresora interna.
+  </div>
+</div>
+
+<!-- ================= ÍNDICE ================= -->
+<div class="toc">
+  <h2 style="margin-bottom:4mm;font-size:17pt;">Contenido</h2>
+  <ol>
+    <li>Qué es BoletaPrint Urovo <span>· requisitos y alcance</span></li>
+    <li>Instalación y primer inicio <span>· permisos y pantalla principal</span></li>
+    <li>Las formas de imprimir <span>· resumen rápido</span></li>
+    <li>Imprimir desde e-Boleta <span>· Compartir y diálogo de impresión</span></li>
+    <li>El botón flotante <span>· imprimir el último PDF</span></li>
+    <li>Imprimir un PDF guardado <span>· último PDF o selector</span></li>
+    <li>Ajustes de impresión <span>· contraste y avance de papel</span></li>
+    <li>Solución de problemas <span>· causas y soluciones</span></li>
+    <li>Buenas prácticas <span>· papel, limpieza y privacidad</span></li>
+    <li>Preguntas frecuentes</li>
+  </ol>
+</div>
+
+<h3>Antes de comenzar</h3>
+<p>Este manual está pensado para la persona que usa la caja o el punto de venta. No necesitas conocimientos técnicos: todas las acciones se hacen tocando la pantalla del equipo Urovo.</p>
+
+<div class="ok">
+  <b>Importante:</b> la app ya viene instalada y configurada en el equipo. Si ves la pantalla principal con el estado <b>OK</b>, puedes saltar directamente al capítulo 3.
+</div>
+
+<div class="tip">
+  <b>Consejo:</b> mantén BoletaPrint instalada y no borres sus datos. Ahí se guardan el contraste y el avance de papel que dejes configurados.
+</div>
+
+<!-- ================= 1 ================= -->
+<div class="section">
+  <h2><span class="num">1</span>Qué es BoletaPrint Urovo</h2>
+
+  <p><b>BoletaPrint Urovo</b> es una aplicación que conecta las boletas electrónicas de <b>e-Boleta (SII)</b> con la <b>impresora térmica interna</b> del equipo Urovo. Toma el PDF que genera e-Boleta, lo adapta al ancho de 58&nbsp;mm y lo imprime por el cabezal interno.</p>
+
+  <p>La app <b>no reemplaza ni modifica e-Boleta</b>. e-Boleta sigue funcionando igual: tú emites la boleta, la compartes o la mandas a imprimir, y BoletaPrint se encarga del papel.</p>
+
+  <h3>Qué puedes hacer</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="n">1</div>
+      <h4>Imprimir desde e-Boleta</h4>
+      <p>Con el botón Compartir de la boleta o con el diálogo de impresión de Android.</p>
+    </div>
+    <div class="card">
+      <div class="n">2</div>
+      <h4>Botón flotante</h4>
+      <p>Un botón rojo sobre e-Boleta que imprime el último PDF descargado con un toque.</p>
+    </div>
+    <div class="card">
+      <div class="n">3</div>
+      <h4>PDF guardados</h4>
+      <p>Imprime el último PDF, elige uno con el selector o compártelo desde otra app.</p>
+    </div>
+  </div>
+
+  <h3>Requisitos</h3>
+  <table>
+    <tr><th style="width:38%;">Elemento</th><th>Detalle</th></tr>
+    <tr><td>Equipo</td><td>Urovo i9100 o i9000S con impresora interna</td></tr>
+    <tr><td>Sistema</td><td>Android 8.1 (API 27)</td></tr>
+    <tr><td>Papel</td><td>Rollo térmico de 58 mm (203 dpi, 384 puntos)</td></tr>
+    <tr><td>e-Boleta</td><td>Instalada y con sesión activa</td></tr>
+    <tr><td>Permisos</td><td>Almacenamiento y superposición sobre otras apps</td></tr>
+  </table>
+
+  <div class="warn">
+    <b>No confundir:</b> BoletaPrint no emite boletas ni las envía al SII. Eso lo sigue haciendo e-Boleta. BoletaPrint solo imprime el PDF resultante.
+  </div>
+</div>
+
+<!-- ================= 2 ================= -->
+<div class="section">
+  <h2><span class="num">2</span>Instalación y primer inicio</h2>
+
+  <h3>Instalar la app</h3>
+  <ol class="steps">
+    <li>Copia el archivo <b>app-debug.apk</b> al equipo Urovo (por USB, memoria o descarga).</li>
+    <li>Ábrelo desde el administrador de archivos y acepta la instalación.</li>
+    <li>Si Android lo pide, permite <b>instalar aplicaciones desconocidas</b> para esa app de archivos.</li>
+    <li>Al terminar, busca <b>BoletaPrint Urovo</b> en el cajón de aplicaciones.</li>
+  </ol>
+
+  <h3>Abrir por primera vez</h3>
+  <ol class="steps">
+    <li>Abre <b>BoletaPrint Urovo</b>.</li>
+    <li>Concede el permiso de <b>almacenamiento</b> cuando aparezca.</li>
+    <li>Si vas a usar el botón flotante, activa <b>Permitir superponer sobre otras apps</b>.</li>
+    <li>Verifica que el estado de la impresora diga <b>OK</b>.</li>
+  </ol>
+
+  <div class="figure">
+    <div class="phone">
+      <img src="img/app_principal.png" alt="Pantalla principal de BoletaPrint Urovo">
+    </div>
+    <div class="text">
+      <h3 style="margin-top:0;">La pantalla principal</h3>
+      <div class="kv">
+        <div class="k">1. Datos del equipo</div><div>Modelo, Android, versión de la app y SDK.</div>
+        <div class="k">2. Estado</div><div>Debe decir <b>OK</b> con <code>open() = 0</code>.</div>
+        <div class="k">3. Permisos</div><div>Impresora, almacenamiento y superposición.</div>
+        <div class="k">4. Botones</div><div>Pruebas y accesos rápidos de impresión.</div>
+        <div class="k">5. Ajustes</div><div>Contraste y avance de papel (más abajo).</div>
+      </div>
+      <div class="tip" style="margin-bottom:0;">
+        <b>Primera prueba:</b> toca <b>1. Probar impresora interna</b>. Debe salir una página de prueba con letras, acentos y una línea final.
+      </div>
+    </div>
+  </div>
+
+  <div class="warn">
+    <b>Si el estado no dice OK:</b> revisa que el rollo tenga papel, que la tapa esté cerrada y vuelve a abrir la app. Si el problema sigue, usa el capítulo 8.
+  </div>
+</div>
+
+<!-- ================= 3 ================= -->
+<div class="section">
+  <h2><span class="num">3</span>Las formas de imprimir</h2>
+
+  <p>Hay cuatro caminos y todos terminan en la misma impresora interna. Elige el que te resulte más cómodo según el momento.</p>
+
+  <table>
+    <tr>
+      <th style="width:26%;">Método</th>
+      <th style="width:37%;">Cuándo usarlo</th>
+      <th>Qué hace</th>
+    </tr>
+    <tr>
+      <td><b>Compartir desde e-Boleta</b></td>
+      <td>Cuando estás viendo una boleta y quieres imprimirla.</td>
+      <td>Abres la boleta, tocas Compartir y eliges <b>Imprimir Urovo</b>.</td>
+    </tr>
+    <tr>
+      <td><b>Diálogo de impresión</b></td>
+      <td>Cuando e-Boleta ofrece su propio botón Imprimir.</td>
+      <td>Eliges la impresora <b>Urovo 58 mm</b> y confirmas.</td>
+    </tr>
+    <tr>
+      <td><b>Botón flotante</b></td>
+      <td>Para reimprimir rápido la última boleta descargada.</td>
+      <td>Un toque al botón rojo sobre e-Boleta.</td>
+    </tr>
+    <tr>
+      <td><b>PDF guardado</b></td>
+      <td>Para un PDF suelto en Descargas o Documentos.</td>
+      <td>Último PDF, selector de archivos o Compartir desde otra app.</td>
+    </tr>
+  </table>
+
+  <div class="ok">
+    <b>Recomendación:</b> para el día a día usa <b>Compartir → Imprimir Urovo</b>. Es el camino más corto y no depende de que e-Boleta muestre el diálogo de Android.
+  </div>
+
+  <h3>Qué pasa por dentro (en simple)</h3>
+  <ol class="steps">
+    <li>e-Boleta genera un PDF con la boleta.</li>
+    <li>BoletaPrint lo recibe y lo ajusta a 384 puntos de ancho (58 mm).</li>
+    <li>Recorta los márgenes blancos para no gastar papel.</li>
+    <li>Lo convierte a blanco y negro y lo envía a la impresora.</li>
+    <li>Al final avanza un poco de papel para que puedas cortar.</li>
+  </ol>
+</div>
+
+<!-- ================= 4 ================= -->
+<div class="section">
+  <h2><span class="num">4</span>Imprimir desde e-Boleta</h2>
+
+  <h3>Opción A: Compartir la boleta (recomendado)</h3>
+  <ol class="steps">
+    <li>Abre <b>e-Boleta</b> y busca la boleta que quieres imprimir.</li>
+    <li>Toca el icono de <b>Compartir</b>.</li>
+    <li>En la lista de aplicaciones elige <b>Imprimir Urovo</b>.</li>
+    <li>Verifica el nombre del PDF y toca <b>IMPRIMIR</b>.</li>
+    <li>Espera el mensaje <b>“Impresión enviada correctamente”</b>. La boleta sale por la impresora interna.</li>
+  </ol>
+
+  <div class="tip">
+    <b>Nombre del archivo:</b> verás algo como <code>Boleta_17554435-6-31170.pdf</code>. Ese es el PDF que e-Boleta compartió; BoletaPrint no lo modifica.
+  </div>
+
+  <h3>Opción B: Diálogo de impresión de Android</h3>
+  <ol class="steps">
+    <li>En e-Boleta usa su opción <b>Imprimir</b>.</li>
+    <li>En la lista de impresoras elige <b>Urovo 58 mm</b>.</li>
+    <li>Revisa que el tamaño de papel también diga <b>Urovo 58 mm</b>.</li>
+    <li>Toca el botón <b>Imprimir</b>.</li>
+    <li>La primera vez Android puede preguntar <b>“¿Usar BoletaPrint Urovo?”</b>. Acepta.</li>
+  </ol>
+
+  <div class="figure">
+    <div class="phone">
+      <img src="img/dialogo_impresion.png" alt="Diálogo de impresión de Android con la impresora Urovo 58 mm">
+    </div>
+    <div class="text">
+      <h3 style="margin-top:0;">Cómo se ve el diálogo</h3>
+      <p>Arriba debe aparecer <b>Urovo 58 mm</b> y, en <b>Paper size</b>, el mismo nombre. Si aparece otra impresora, tócala para cambiarla.</p>
+      <p class="small">La vista previa puede mostrar la hoja angosta y alargada. Es normal: el papel térmico es un rollo continuo, no una hoja A4.</p>
+      <div class="warn" style="margin-bottom:0;">
+        <b>Si no aparece la impresora:</b> abre la app BoletaPrint una vez y revisa <b>Ajustes → Impresión</b> de Android.
+      </div>
+    </div>
+  </div>
+
+  <div class="ok">
+    <b>Consejo:</b> después de imprimir, espera a que la impresora termine de avanzar papel antes de arrancar la boleta.
+  </div>
+</div>
+
+<!-- ================= 5 ================= -->
+<div class="section">
+  <h2><span class="num">5</span>El botón flotante</h2>
+
+  <p>El botón flotante es un círculo rojo con un icono de impresora que queda <b>sobre e-Boleta</b>. Sirve para reimprimir la última boleta descargada sin entrar a la app.</p>
+
+  <h3>Activarlo</h3>
+  <ol class="steps">
+    <li>Abre <b>BoletaPrint Urovo</b>.</li>
+    <li>Baja hasta el botón <b>Activar botón flotante sobre e-Boleta</b> y tócalo.</li>
+    <li>Si Android lo pide, activa <b>Permitir superponer sobre otras apps</b>.</li>
+    <li>Vuelve a e-Boleta: el botón rojo debe aparecer en el borde derecho.</li>
+  </ol>
+
+  <div class="figure">
+    <div class="phone">
+      <img src="img/app_ajustes.png" alt="Ajustes y botones de BoletaPrint Urovo">
+    </div>
+    <div class="text">
+      <h3 style="margin-top:0;">Moverlo y usarlo</h3>
+      <ul>
+        <li><b>Arrastrar:</b> mantén presionado y mueve el botón a otra posición. La posición se recuerda.</li>
+        <li><b>Imprimir:</b> un toque sin arrastrar imprime el PDF más reciente.</li>
+        <li><b>Detener:</b> usa <b>Detener botón flotante</b> en la app o la notificación.</li>
+      </ul>
+      <div class="tip" style="margin-bottom:0;">
+        <b>Qué imprime:</b> el PDF más reciente de <b>Descargas</b> o <b>Documentos</b>, dando preferencia a los archivos con “boleta” en el nombre.
+      </div>
+    </div>
+  </div>
+
+  <h3>Qué verás al tocarlo</h3>
+  <table>
+    <tr><th style="width:34%;">Situación</th><th>Resultado</th></tr>
+    <tr><td>Todo correcto</td><td>Aviso <b>“Imprimiendo: nombre.pdf”</b> y luego la boleta impresa.</td></tr>
+    <tr><td>No hay PDFs</td><td>Aviso <b>“No encontré PDFs en Descargas ni Documentos”</b>.</td></tr>
+    <tr><td>Falta permiso</td><td>Se abre la app para conceder almacenamiento.</td></tr>
+    <tr><td>Ya hay una impresión</td><td>Aviso <b>“Ya hay una impresión en curso”</b>.</td></tr>
+  </table>
+
+  <div class="warn">
+    <b>Importante:</b> el botón flotante imprime el último PDF descargado, no necesariamente la boleta que estás viendo. Si acabas de emitir otra boleta, espera a que e-Boleta termine de descargarla.
+  </div>
+</div>
+
+<!-- ================= 6 ================= -->
+<div class="section">
+  <h2><span class="num">6</span>Imprimir un PDF guardado</h2>
+
+  <h3>Último PDF de Descargas</h3>
+  <ol class="steps">
+    <li>Abre <b>BoletaPrint Urovo</b>.</li>
+    <li>Toca <b>2. Imprimir el último PDF de Descargas</b>.</li>
+    <li>Espera el aviso de impresión enviada.</li>
+  </ol>
+
+  <h3>Elegir un PDF concreto</h3>
+  <ol class="steps">
+    <li>Toca <b>3. Elegir un PDF e imprimir</b>.</li>
+    <li>Se abre el selector de archivos de Android.</li>
+    <li>Busca el PDF (por ejemplo, en Descargas) y selecciónalo.</li>
+    <li>La app lo imprime automáticamente.</li>
+  </ol>
+
+  <h3>Compartir u abrir desde otra app</h3>
+  <p>También puedes abrir un PDF con el visor que prefieras y usar <b>Compartir → Imprimir Urovo</b>. Es útil si el archivo está en un correo, en WhatsApp o en una carpeta distinta.</p>
+
+  <div class="table">
+    <table>
+      <tr><th style="width:36%;">Botón</th><th>Cuándo usarlo</th></tr>
+      <tr><td>1. Probar impresora interna</td><td>Para comprobar que el hardware funciona.</td></tr>
+      <tr><td>2. Último PDF de Descargas</td><td>Para reimprimir rápido el archivo más reciente.</td></tr>
+      <tr><td>3. Elegir un PDF e imprimir</td><td>Para imprimir un archivo específico.</td></tr>
+      <tr><td>4. Probar el diálogo de impresión</td><td>Para comprobar el servicio “Urovo 58 mm” sin emitir una boleta.</td></tr>
+    </table>
+  </div>
+
+  <div class="tip">
+    <b>Orden de los archivos:</b> la app ordena por fecha de modificación y prefiere los nombres que contienen “boleta”. Si hay varios, el más reciente es el que se imprime.
+  </div>
+</div>
+
+<!-- ================= 7 ================= -->
+<div class="section">
+  <h2><span class="num">7</span>Ajustes de impresión</h2>
+
+  <p>Los ajustes se guardan al instante. No necesitas reiniciar la app ni recompilar nada.</p>
+
+  <div class="figure">
+    <div class="phone">
+      <img src="img/app_ajustes.png" alt="Sección de ajustes de impresión">
+    </div>
+    <div class="text">
+      <table style="margin-top:0;">
+        <tr><th style="width:35%;">Ajuste</th><th>Qué hace</th></tr>
+        <tr><td><b>Umbral de negro</b><br><span class="small">80 – 230 · 160</span></td><td>Mientras más alto, más grises se imprimen como negro. Si el texto sale muy claro, súbelo; si salen manchas, bájalo.</td></tr>
+        <tr><td><b>Avance de papel</b><br><span class="small">0 – 80 · 16</span></td><td>Espacio entre tiras de una misma página. Normalmente no hay que tocarlo.</td></tr>
+        <tr><td><b>Avance final extra</b><br><span class="small">0 – 400 · 160</span></td><td>Papel en blanco al terminar. 160 puntos ≈ 2 cm. Súbelo si necesitas más espacio para cortar.</td></tr>
+        <tr><td><b>Avanzar papel después de imprimir</b></td><td>Activa o desactiva todos los avances.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3>Valores recomendados</h3>
+  <table>
+    <tr><th style="width:34%;">Situación</th><th>Ajuste sugerido</th></tr>
+    <tr><td>Boleta normal</td><td>Umbral 160 · avance 16 · final 160</td></tr>
+    <tr><td>Texto muy claro o gris</td><td>Umbral 180 – 200</td></tr>
+    <tr><td>Fondo gris o manchado</td><td>Umbral 120 – 140</td></tr>
+    <tr><td>Falta papel para cortar</td><td>Avance final 240 – 320</td></tr>
+    <tr><td>Sale demasiado papel</td><td>Avance final 80 – 120</td></tr>
+  </table>
+
+  <div class="warn">
+    <b>Cuidado:</b> un umbral muy alto puede rellenar letras pequeñas y códigos de barra. Si la boleta tiene código de barras, prueba primero con 160 y revisa que se lea.
+  </div>
+
+  <div class="ok">
+    <b>Prueba segura:</b> después de cambiar un ajuste, usa <b>1. Probar impresora interna</b> o <b>2. Imprimir el último PDF</b> antes de imprimir una boleta real.
+  </div>
+</div>
+
+<!-- ================= 8 ================= -->
+<div class="section">
+  <h2><span class="num">8</span>Solución de problemas</h2>
+
+  <p>Busca el síntoma en la primera columna y prueba las acciones de la derecha, en orden.</p>
+
+  <table>
+    <tr>
+      <th style="width:30%;">Síntoma</th>
+      <th style="width:26%;">Causa probable</th>
+      <th>Solución</th>
+    </tr>
+    <tr>
+      <td>No aparece “Urovo 58 mm” al imprimir.</td>
+      <td>El servicio está desactivado o la app nunca se abrió.</td>
+      <td>Abre BoletaPrint una vez. Luego ve a <b>Ajustes → Impresión</b>, activa el servicio y vuelve a intentar.</td>
+    </tr>
+    <tr>
+      <td>Android pregunta “¿Usar BoletaPrint Urovo?”.</td>
+      <td>Confirmación de una sola vez.</td>
+      <td>Toca <b>Aceptar / Usar</b>. No vuelve a aparecer.</td>
+    </tr>
+    <tr>
+      <td>La app dice que la impresora no está OK.</td>
+      <td>Sin papel, tapa abierta, sobrecalentamiento o error del cabezal.</td>
+      <td>Revisa el rollo y la tapa. Espera unos minutos si está caliente. Vuelve a abrir la app y usa la prueba 1.</td>
+    </tr>
+    <tr>
+      <td>Imprime muy claro.</td>
+      <td>Umbral bajo o cabezal sucio.</td>
+      <td>Sube el umbral a 180–200. Si sigue claro, limpia el cabezal con un paño suave.</td>
+    </tr>
+    <tr>
+      <td>Imprime muy oscuro o con manchas.</td>
+      <td>Umbral alto o papel de baja calidad.</td>
+      <td>Baja el umbral a 120–140 y usa papel térmico de 58 mm adecuado.</td>
+    </tr>
+    <tr>
+      <td>Falta espacio al final para cortar.</td>
+      <td>Avance final bajo.</td>
+      <td>Sube <b>Avance final extra</b> a 240–320 (3–4 cm).</td>
+    </tr>
+    <tr>
+      <td>Sale demasiado papel en blanco.</td>
+      <td>Avance final alto.</td>
+      <td>Bájalo a 80–120 o desactiva <b>Avanzar papel después de imprimir</b>.</td>
+    </tr>
+    <tr>
+      <td>El botón flotante no aparece.</td>
+      <td>Falta el permiso de superposición o el servicio se detuvo.</td>
+      <td>Activa <b>Permitir superponer sobre otras apps</b> y vuelve a pulsar <b>Activar botón flotante</b>.</td>
+    </tr>
+    <tr>
+      <td>“No encontré PDFs”.</td>
+      <td>El PDF no está en Descargas/Documentos o falta almacenamiento.</td>
+      <td>Descarga la boleta de nuevo, revisa el permiso de almacenamiento y vuelve a intentar.</td>
+    </tr>
+    <tr>
+      <td>La impresión queda “en cola” o no termina.</td>
+      <td>Trabajo atascado en el servicio de impresión de Android.</td>
+      <td>Abre <b>Ajustes → Impresión</b>, cancela el trabajo pendiente y vuelve a imprimir.</td>
+    </tr>
+    <tr>
+      <td>La app se cierra al imprimir.</td>
+      <td>PDF dañado o sin espacio en el equipo.</td>
+      <td>Prueba con otro PDF y libera espacio. Si persiste, reinstala el APK.</td>
+    </tr>
+  </table>
+
+  <div class="tip">
+    <b>Dato útil:</b> en la parte inferior de la app hay un <b>Registro</b>. Ahí aparecen la hora y el resultado de cada impresión, lo que ayuda a saber qué pasó.
+  </div>
+</div>
+
+<!-- ================= 9 ================= -->
+<div class="section">
+  <h2><span class="num">9</span>Buenas prácticas</h2>
+
+  <h3>Papel e impresora</h3>
+  <ul>
+    <li>Usa rollos térmicos de <b>58 mm</b>; el papel normal no reacciona al calor.</li>
+    <li>Cierra bien la tapa antes de imprimir.</li>
+    <li>No tires del papel mientras la impresora avanza.</li>
+    <li>Espera a que termine el avance final antes de cortar.</li>
+    <li>Limpia el cabezal con un paño suave y sin alcohol si la impresión sale con líneas.</li>
+  </ul>
+
+  <h3>Uso diario</h3>
+  <ul>
+    <li>Deja el botón flotante activo solo durante la jornada; deténlo al cerrar si no lo necesitas.</li>
+    <li>Si emites varias boletas seguidas, espera a que cada una termine antes de imprimir la siguiente.</li>
+    <li>No cambies el umbral sin hacer una prueba: afecta a todas las boletas.</li>
+  </ul>
+
+  <h3>Privacidad</h3>
+  <ul>
+    <li>Los PDF quedan en <b>Descargas</b> o <b>Documentos</b> del equipo. Bórralos cuando ya no los necesites.</li>
+    <li>BoletaPrint no envía información a internet ni a servidores externos.</li>
+    <li>Las boletas contienen datos del cliente y del vendedor: trata el equipo como información sensible.</li>
+  </ul>
+
+  <div class="ok">
+    <b>Respaldo:</b> si vas a cambiar de equipo, guarda el APK y este manual. Los ajustes se configuran en menos de un minuto.
+  </div>
+</div>
+
+<!-- ================= 10 ================= -->
+<div class="section">
+  <h2><span class="num">10</span>Preguntas frecuentes</h2>
+
+  <h3>¿BoletaPrint reemplaza a e-Boleta?</h3>
+  <p>No. e-Boleta sigue siendo la app que emite y administra las boletas. BoletaPrint solo imprime el PDF que e-Boleta genera.</p>
+
+  <h3>¿Puedo dejar la impresora como predeterminada?</h3>
+  <p>Android 8.1 no permite elegir una impresora predeterminada desde otra app. Por eso la app ofrece el botón flotante y el acceso <b>Compartir → Imprimir Urovo</b>, que evitan tener que elegirla cada vez.</p>
+
+  <h3>¿Funciona sin internet?</h3>
+  <p>Sí. La impresión es local. e-Boleta sí puede necesitar conexión para emitir o validar la boleta, pero BoletaPrint no usa internet.</p>
+
+  <h3>¿Qué pasa si imprimo varias copias?</h3>
+  <p>En el diálogo de Android puedes subir <b>Copies</b>. La app imprime cada copia como una página independiente.</p>
+
+  <h3>¿Puedo imprimir una boleta antigua?</h3>
+  <p>Sí. Abre la boleta en e-Boleta, usa <b>Compartir → Imprimir Urovo</b>, o guarda el PDF y usa el selector de archivos.</p>
+
+  <h3>¿Por qué la vista previa se ve angosta?</h3>
+  <p>Porque el papel es un rollo de 58 mm, no una hoja A4. La vista previa respeta ese ancho; el texto se ajusta al imprimir.</p>
+
+  <h3>¿Dónde veo si la última impresión salió bien?</h3>
+  <p>En el <b>Registro</b> de la app. También aparece un aviso en pantalla al terminar.</p>
+
+  <h3>¿Cómo actualizo la app?</h3>
+  <p>Instala el nuevo APK sobre el existente. Los ajustes se conservan. No desinstales primero salvo que sea necesario.</p>
+
+  <div class="tip" style="margin-top:8mm;">
+    <b>Soporte:</b> si algo no coincide con este manual, anota el mensaje exacto del <b>Registro</b> y el nombre del PDF. Con eso se puede diagnosticar más rápido.
+  </div>
+
+  <div style="margin-top:12mm;padding-top:5mm;border-top:1px solid var(--borde);" class="small">
+    Manual de usuario · BoletaPrint Urovo v1.0 · Equipo Urovo i9100 / i9000S · Android 8.1 · Impresora térmica 58 mm.<br>
+    Este documento describe el uso de la app. No reemplaza el manual de e-Boleta ni el del equipo Urovo.
+  </div>
+</div>
+
+</body>
+</html>

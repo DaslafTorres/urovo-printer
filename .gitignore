@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------------
+# Android / Gradle
+# ---------------------------------------------------------------------------
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+.idea/
+local.properties
+*.hprof
+
+# APK / AAB / mapas de ofuscación
+*.apk
+*.aab
+*.ap_
+*.dex
+mapping.txt
+output-metadata.json
+
+# Firma: NUNCA subir claves al repositorio
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# ---------------------------------------------------------------------------
+# SDK propietario de Urovo
+# Se descarga aparte; no se redistribuye en este repositorio.
+# Ver app/libs/README.md
+# ---------------------------------------------------------------------------
+app/libs/*.jar
+!app/libs/README.md
+
+# ---------------------------------------------------------------------------
+# Variables de entorno y secretos
+# ---------------------------------------------------------------------------
+.env*
+.env
+
+# ---------------------------------------------------------------------------
+# Sistema operativo / editores
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp
+*~
+
+# ---------------------------------------------------------------------------
+# Archivos temporales y de prueba
+# ---------------------------------------------------------------------------
+*.log
+*.tmp
+*.bak
+/docs/*.pdf.tmp
